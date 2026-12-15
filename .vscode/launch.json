@@ -1,0 +1,20 @@
+{
+	"version": "0.2.0",
+	"configurations": [
+		{
+			"name": "Preview with PHP",
+			"type": "php",
+			"request": "launch",
+			"preLaunchTask": "npm: build",
+			"cwd": "${workspaceFolder}",
+			"runtimeArgs": ["-S", "localhost:8000", "-t", "dist"],
+			"program": "",
+			"port": 0,
+			"serverReadyAction": {
+				"pattern": "Development Server \\(http://localhost:([0-9]+)\\) started",
+				"uriFormat": "http://localhost:%s",
+				"action": "openExternally"
+			}
+		}
+	]
+}
