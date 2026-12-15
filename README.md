@@ -21,8 +21,6 @@ A rich web based composer for creating [Ring Tone Text Transfer Language (RTTTL)
 - 🎶 Dynamic RTTTL generation and browser playback using [Web Audio API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API)
 - 📦 Generate or import RTTTL ringtone strings
 
-This tool was originally built with vanilla HTML, CSS & JS for the sake of simplicity, but eventually outgrew the basics and required a web framework to streamline development and better comply with modern standards. The application is built using the [Fresh](https://fresh.deno.dev) web framework with [Deno](https://deno.com) for the backend and build process. The frontend also uses the [Tabler](https://github.com/tabler/tabler) UI framework, [BS5](https://github.com/twbs/bootstrap), and [jQuery](https://jquery.com) for interactivity.
-
 <div align="center" style="padding: 25px;">
 	<h3><a href="https://rtttl.skully.tech" target="_blank" title="Open RTTTL Web Composer">Open Demo Application</a></h3>
 	<img width="800" src=".github/readme_preview.png" alt="RTTTL Web Composer Logo" />
