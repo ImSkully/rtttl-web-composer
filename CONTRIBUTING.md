@@ -19,6 +19,7 @@ deno task start
 
 - The [composer island](./islands/Composer.tsx) connects the [Preact components](./components/) to the ringtone editor.
 - The [RTTTL model](./lib/rtttl.ts) handles parsing, serialization and timing. The [audio player](./lib/player.ts) handles playback. Add example ringtones to [examples.ts](./lib/examples.ts).
+- [Browser storage](./lib/storage.ts) saves each named ringtone as RTTTL text in local storage for the current origin. Test **Save** and **Load** on the same host and port. No tones are sent to the server.
 - Edit styles in [static/css](./static/css/). The bundled Inter font is distributed under the [SIL Open Font License 1.1](./static/fonts/LICENSE).
 
 Fresh generates [fresh.gen.ts](./fresh.gen.ts) when routes or islands change. Commit the updated manifest, but do not edit it manually or commit the `_fresh/` build directory.

@@ -83,7 +83,7 @@ export default function Composer() {
 				steps={tones.length}
 				onLoad={load}
 				onImport={() => setEditor("")}
-				onRename={(name) => commit({ ...tune, name })}
+				onRename={commit}
 			/>
 			<section class="sequencer" aria-label="Sequencer">
 				<Transport

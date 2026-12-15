@@ -85,29 +85,53 @@
 	resize: vertical;
 }
 
-.example-list {
+.storage-note {
+	margin-top: 10px;
+	font-size: 13px;
+}
+
+.tone-list {
 	margin-top: 16px;
-	height: min(44vh, 360px);
+	max-height: min(44vh, 360px);
 	overflow-y: auto;
 }
 
-.example-list button {
-	width: 100%;
+.tone-row, .load-tone {
 	display: flex;
 	align-items: center;
-	padding: 12px 8px;
 	gap: 12px;
+}
+
+.tone-row {
+	min-height: 46px;
 	border-bottom: 1px solid var(--line);
 }
 
-.example-list button:hover {
+.load-tone {
+	flex: 1;
+	min-width: 0;
+	padding: 12px 8px;
+	text-align: left;
+	outline-offset: -2px;
+}
+
+.load-tone:hover {
 	background: var(--raised);
 }
 
-.example-list span {
-	margin-left: auto;
+.row-name {
+	flex: 1;
+	overflow-wrap: anywhere;
+}
+
+.load-tone span:last-of-type {
 	font-size: 12px;
 	color: var(--muted);
+	white-space: nowrap;
+}
+
+.tone-row .delete-tone:hover, .tone-row .button.delete-tone {
+	color: var(--error);
 }
 
 /* Transport */
@@ -354,6 +378,11 @@ input[type="range"]::-moz-range-thumb {
 }
 
 @media (max-width: 990px) {
+	.tune-actions .button {
+		padding-inline: 9px;
+		gap: 5px;
+	}
+
 	.volume {
 		gap: 4px;
 		width: 115px;
@@ -440,6 +469,12 @@ input[type="range"]::-moz-range-thumb {
 	.rtttl-string {
 		font-size: 13px;
 		padding: 12px;
+	}
+}
+
+@media (max-width: 500px), (min-width: 721px) and (max-width: 850px) {
+	.tune-actions .button svg {
+		display: none;
 	}
 }
 
