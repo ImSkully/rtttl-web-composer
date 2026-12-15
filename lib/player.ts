@@ -3,6 +3,45 @@
 import { signal } from "@preact/signals";
 import { type Tone, totalSeconds } from "./rtttl.ts";
 
+function scheduleTones(tones: Tone[], output: AudioNode, start = 0, offset = 0) {
+	const context = output.context;
+	const oscillator = context.createOscillator();
+	const envelope = context.createGain();
+	oscillator.connect(envelope).connect(output);
+	envelope.gain.value = 0;
+	const origin = start - offset;
+	const length = totalSeconds(tones);
+	const first = tones.findLastIndex((tone) => tone.start <= offset);
+
+	for (let i = first; i < tones.length; i++) {
+		const tone = tones[i];
+		if (!tone.hz) continue;
+		// Seeking can leave just a fraction of the first note to play.
+		const from = Math.max(start, origin + tone.start);
+		const to = origin + tone.start + tone.seconds;
+		const edge = Math.min(0.008, (to - from) / 5);
+		oscillator.frequency.setValueAtTime(tone.hz, from);
+		envelope.gain.setValueAtTime(0, from);
+		envelope.gain.linearRampToValueAtTime(1, from + edge);
+		envelope.gain.setValueAtTime(1, to - edge * 2);
+		envelope.gain.linearRampToValueAtTime(0, to - edge);
+	}
+	oscillator.start(start);
+	oscillator.stop(origin + length);
+	return { oscillator, origin, length, first };
+}
+
+export async function renderTones(tones: Tone[], sampleRate: number): Promise<Float32Array> {
+	if (!tones.some((tone) => tone.hz)) throw new RangeError("Add a note before downloading audio.");
+	if (typeof OfflineAudioContext === "undefined") throw new DOMException("This browser does not support offline audio rendering.", "NotSupportedError");
+
+	const frames = Math.round(totalSeconds(tones) * sampleRate);
+	const context = new OfflineAudioContext(1, frames, sampleRate);
+	scheduleTones(tones, context.destination);
+	const buffer = await context.startRendering();
+	return buffer.getChannelData(0);
+}
+
 export class Player {
 	readonly playing = signal(false);
 	readonly loop = signal(false);
@@ -69,40 +108,18 @@ export class Player {
 			});
 		}
 
-		const oscillator = this.oscillator = context.createOscillator();
-		const envelope = context.createGain();
-		oscillator.connect(envelope).connect(this.output);
-		envelope.gain.value = 0;
 		const offset = this.time.value;
-		const start = context.currentTime + 0.01;
-		const origin = start - offset;
-		const length = totalSeconds(tones);
-		let index = tones.findLastIndex((tone) => tone.start <= offset);
-
-		for (let i = index; i < tones.length; i++) {
-			const tone = tones[i];
-			if (!tone.hz) continue;
-			// Seeking can leave just a fraction of the first note to play.
-			const from = Math.max(start, origin + tone.start);
-			const to = origin + tone.start + tone.seconds;
-			const edge = Math.min(0.008, (to - from) / 5);
-			oscillator.frequency.setValueAtTime(tone.hz, from);
-			envelope.gain.setValueAtTime(0, from);
-			envelope.gain.linearRampToValueAtTime(1, from + edge);
-			envelope.gain.setValueAtTime(1, to - edge * 2);
-			envelope.gain.linearRampToValueAtTime(0, to - edge);
-		}
+		const { oscillator, origin, length, first } = scheduleTones(tones, this.output, context.currentTime + 0.01, offset);
+		this.oscillator = oscillator;
 		oscillator.onended = () => {
 			this.oscillator = undefined;
 			oscillator.disconnect();
 			this.stop();
 			if (this.loop.value && !preview) this.schedule(tones);
 		};
-		oscillator.start(start);
-		oscillator.stop(origin + length);
-
 		if (preview) return;
 		this.playing.value = true;
+		let index = first;
 		const follow = () => {
 			const time = Math.min(length, Math.max(offset, context.currentTime - origin));
 			while (index + 1 < tones.length && time >= tones[index + 1].start) index++;

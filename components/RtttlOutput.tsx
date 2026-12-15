@@ -1,10 +1,12 @@
 import { useEffect, useState } from "preact/hooks";
-import { parseRtttl, type Ringtone } from "../lib/rtttl.ts";
+import { parseRtttl, type Ringtone, type Tone } from "../lib/rtttl.ts";
 import { Dialog } from "./Dialog.tsx";
+import { DownloadDialog } from "./DownloadDialog.tsx";
 import { Icon } from "./Icon.tsx";
 
-export function RtttlOutput({ value, onEdit }: { value: string; onEdit: () => void }) {
+export function RtttlOutput({ value, tones, onEdit }: { value: string; tones: Tone[]; onEdit: () => void }) {
 	const [name, settings, notes] = value.split(":");
+	const [downloading, setDownloading] = useState(false);
 	const [copied, setCopied] = useState(false);
 	const [error, setError] = useState("");
 
@@ -40,15 +42,9 @@ export function RtttlOutput({ value, onEdit }: { value: string; onEdit: () => vo
 					<button type="button" class="button ghost" aria-label="Edit RTTTL" title="Edit RTTTL" onClick={onEdit}>
 						<Icon name="edit" size={16} /> <span>Edit</span>
 					</button>
-					<a
-						class="button ghost"
-						aria-label="Download RTTTL"
-						title="Download RTTTL"
-						download={`${name}.rtttl`}
-						href={`data:text/plain;charset=utf-8,${encodeURIComponent(value)}`}
-					>
+					<button type="button" class="button ghost" aria-label="Download ringtone" title="Download ringtone" aria-haspopup="dialog" onClick={() => setDownloading(true)}>
 						<Icon name="download" size={17} /> <span>Download</span>
-					</a>
+					</button>
 					<button type="button" class="button accent" onClick={copy} aria-live="polite">
 						<Icon name={copied ? "check" : "copy"} size={16} />
 						{copied ? "Copied" : "Copy"}
@@ -59,6 +55,7 @@ export function RtttlOutput({ value, onEdit }: { value: string; onEdit: () => vo
 			<code class="rtttl-string" id="rtttl-output-textbox">
 				<span>{name}</span>:<span>{settings}</span>:<span>{notes}</span>
 			</code>
+			{downloading && <DownloadDialog name={name} value={value} tones={tones} onClose={() => setDownloading(false)} />}
 		</section>
 	);
 }

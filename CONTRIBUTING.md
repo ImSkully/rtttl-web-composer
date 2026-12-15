@@ -19,6 +19,7 @@ deno task start
 
 - The [composer island](./islands/Composer.tsx) connects the [Preact components](./components/) to the ringtone editor.
 - The [RTTTL model](./lib/rtttl.ts) handles parsing, serialization and timing. The [audio player](./lib/player.ts) handles playback. Add example ringtones to [examples.ts](./lib/examples.ts).
+- Audio downloads render one pass of the same Web Audio score in an `OfflineAudioContext`, independent of preview volume, position and looping. The [encoders](./lib/audio_export.ts) produce mono 44.1 kHz PCM WAV or 128 kbps MP3. The MP3 option lazy-loads [@breezystack/lamejs](https://github.com/shijinyu/lamejs) (LGPL-3.0).
 - [Browser storage](./lib/storage.ts) saves each named ringtone as RTTTL text in local storage for the current origin. Test **Save** and **Load** on the same host and port. No tones are sent to the server.
 - Edit styles in [static/css](./static/css/). The bundled Inter font is distributed under the [SIL Open Font License 1.1](./static/fonts/LICENSE).
 

@@ -348,6 +348,47 @@ input[type="range"]::-moz-range-thumb {
 	padding: 0 12px;
 }
 
+.download-options {
+	display: grid;
+	gap: 8px;
+}
+
+.download-options > * {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	padding: 12px 14px;
+	border: 1px solid var(--control-line);
+	border-radius: var(--radius);
+	text-align: left;
+	color: var(--text);
+	font-weight: 550;
+}
+
+.download-options > :not(:disabled):hover {
+	background: var(--raised);
+	border-color: var(--accent);
+}
+
+.download-options svg:first-child {
+	color: var(--accent);
+}
+
+.download-options svg:last-child {
+	margin-left: auto;
+	color: var(--secondary);
+}
+
+.download-options small {
+	display: block;
+	color: var(--muted);
+	font-weight: 400;
+}
+
+.download-options + p {
+	margin-top: 12px;
+}
+
 .rtttl-string {
 	display: block;
 	padding: 14px 16px;

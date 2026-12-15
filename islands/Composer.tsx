@@ -108,7 +108,7 @@ export default function Composer() {
 					onRedo={current < history.length - 1 ? () => restore(current + 1) : undefined}
 				/>
 			</section>
-			<RtttlOutput key={text} value={text} onEdit={() => setEditor(text)} />
+			<RtttlOutput key={text} value={text} tones={tones} onEdit={() => setEditor(text)} />
 			{editor !== null && <RtttlEditor initial={editor} onLoad={load} onClose={() => setEditor(null)} />}
 		</div>
 	);
