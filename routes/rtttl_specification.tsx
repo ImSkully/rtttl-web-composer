@@ -1,7 +1,9 @@
-import { asset, Head } from "$fresh/runtime.ts";
 import { Icon } from "../components/Icon.tsx";
 import { EXAMPLES } from "../lib/examples.ts";
 import { DURATIONS, frequency, OCTAVES, PITCHES, TEMPOS } from "../lib/rtttl.ts";
+import original from "./specs/rtttl_1.0.0.txt?raw";
+import revised from "./specs/rtttl_1.1.0.txt?raw";
+import nuukiaWorld from "./specs/rtttl_nuukiaworld.txt?raw";
 
 const sections = [
 	["ring-tone-text-transfer-language", "What is RTTTL?"],
@@ -15,20 +17,15 @@ const sections = [
 ];
 
 const specifications = [
-	["Original specification v1.0", "29 July 1998", "rtttl_1.0.0.txt"],
-	["Revised specification v1.1", "13 August 1999, unofficial", "rtttl_1.1.0.txt"],
-	["NuukiaWorld", "Unofficial", "rtttl_nuukiaworld.txt"],
+	["Original specification v1.0", "29 July 1998", original],
+	["Revised specification v1.1", "13 August 1999, unofficial", revised],
+	["NuukiaWorld", "Unofficial", nuukiaWorld],
 ];
 
-export default async function RTTTLSpecification() {
-	const documents = await Promise.all(specifications.map(([, , file]) => Deno.readTextFile(new URL(`./specs/${file}`, import.meta.url))));
+export default function RTTTLSpecification() {
 	const [name, controls, notes] = EXAMPLES[0].split(":");
 	return (
 		<>
-			<Head>
-				<title>What is RTTTL? | RTTTL Composer</title>
-				<link rel="stylesheet" href={asset("/css/guide.css")} />
-			</Head>
 			<div class="guide">
 				<aside>
 					<a class="button" href="/">
@@ -124,12 +121,12 @@ export default async function RTTTLSpecification() {
 					</p>
 					<h2 id="rtttl-specifications">Specifications</h2>
 					<p>Different players support slightly different dialects of RTTTL. Compare the original and later specifications below.</p>
-					{specifications.map(([title, date], index) => (
+					{specifications.map(([title, date, text], index) => (
 						<details key={title} id={`rtttl-spec-1-${index + 1}`}>
 							<summary>
 								{title} <small>{date}</small>
 							</summary>
-							<pre>{documents[index]}</pre>
+							<pre>{text}</pre>
 						</details>
 					))}
 					<h2 id="references">References</h2>

@@ -1,8 +1,8 @@
 # Environment files.
 .env
 
-# Fresh build directory.
-_fresh/
+# Static site build.
+dist/
 
 # npm dependencies.
 node_modules/
