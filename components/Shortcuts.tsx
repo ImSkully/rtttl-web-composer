@@ -1,6 +1,6 @@
 import { useState } from "preact/hooks";
-import { Dialog } from "../components/Dialog.tsx";
-import { Icon } from "../components/Icon.tsx";
+import { Dialog } from "./Dialog.tsx";
+import { Icon } from "./Icon.tsx";
 
 const shortcuts = [
 	["Play or stop", "Space"],

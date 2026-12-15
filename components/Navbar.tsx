@@ -1,8 +1,7 @@
-import type { PageProps } from "$fresh/server.ts";
-import Shortcuts from "../islands/Shortcuts.tsx";
+import Shortcuts from "./Shortcuts.tsx";
 import { Icon } from "./Icon.tsx";
 
-export default function Navbar({ route }: PageProps) {
+export default function Navbar({ route }: { route: string }) {
 	return (
 		<header class="site-header">
 			<nav class="wrap" aria-label="Main">
@@ -15,7 +14,7 @@ export default function Navbar({ route }: PageProps) {
 					</span>
 				</a>
 				{route === "/" && <Shortcuts />}
-				<a class="nav-link" href="/rtttl_specification" aria-label="What is RTTTL?" aria-current={route === "/rtttl_specification" ? "page" : undefined}>
+				<a class="nav-link" href="/rtttl_specification/" aria-label="What is RTTTL?" aria-current={route === "/rtttl_specification" ? "page" : undefined}>
 					<Icon name="book" />
 					<span>What is RTTTL?</span>
 				</a>

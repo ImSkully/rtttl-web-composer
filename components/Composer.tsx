@@ -1,8 +1,8 @@
 import { useEffect, useLayoutEffect, useMemo, useState } from "preact/hooks";
-import { RtttlEditor, RtttlOutput } from "../components/RtttlOutput.tsx";
-import { Sequencer } from "../components/Sequencer.tsx";
-import { Transport } from "../components/Transport.tsx";
-import { TuneHeader } from "../components/TuneHeader.tsx";
+import { RtttlEditor, RtttlOutput } from "./RtttlOutput.tsx";
+import { Sequencer } from "./Sequencer.tsx";
+import { Transport } from "./Transport.tsx";
+import { TuneHeader } from "./TuneHeader.tsx";
 import { EXAMPLES } from "../lib/examples.ts";
 import { Player } from "../lib/player.ts";
 import { DURATIONS, frequency, OCTAVES, parseRtttl, type Pitch, type Ringtone, score, serialize, setStep, type Step, stepSeconds, TEMPOS } from "../lib/rtttl.ts";

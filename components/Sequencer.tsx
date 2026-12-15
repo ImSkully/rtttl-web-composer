@@ -130,7 +130,9 @@ export function Sequencer({ tune, playhead, position, onNavigate, onPreview, onD
 										<button
 											type="button"
 											key={pitch}
-											ref={(node) => cells.current[cell] = node}
+											ref={(node) => {
+												cells.current[cell] = node;
+											}}
 											class={`pad${pitch.includes("#") ? " sharp" : ""}`}
 											aria-pressed={selected}
 											aria-label={`${label}, step ${index + 1}`}

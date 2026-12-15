@@ -6,8 +6,8 @@
 </div>
 
 <p align="center">
-	<a href="https://deno.com" target="_blank"><img alt="Deno Badge" src="https://img.shields.io/badge/Deno-js?style=flat&logo=deno&logoColor=white&color=black" /></a>
-	<a href="https://fresh.deno.dev" target="_blank"><img alt="Deno Fresh Badge" src="https://img.shields.io/badge/Fresh-js?style=flat&logo=fresh&logoColor=yellow&color=black" /></a>
+	<a href="https://preactjs.com" target="_blank"><img alt="Preact" src="https://img.shields.io/badge/Preact-673ab8?style=flat&logo=preact&logoColor=white" /></a>
+	<a href="https://vite.dev" target="_blank"><img alt="Vite" src="https://img.shields.io/badge/Vite-646cff?style=flat&logo=vite&logoColor=white" /></a>
 </p>
 <p align="center">
 	<a href="./LICENSE" alt="Project License"><img src="https://img.shields.io/github/license/ImSkully/rtttl-web-composer" alt="License Badge" /></a>

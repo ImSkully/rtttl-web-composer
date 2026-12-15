@@ -43,8 +43,8 @@ export async function encodeMp3(samples: Float32Array, signal?: AbortSignal): Pr
 		if (i) await new Promise((resolve) => setTimeout(resolve, 0));
 		signal?.throwIfAborted();
 		const pcm = Int16Array.from(samples.subarray(i, i + blockSize), pcm16);
-		chunks.push(encoder.encodeBuffer(pcm));
+		chunks.push(encoder.encodeBuffer(pcm).slice());
 	}
-	chunks.push(encoder.flush());
+	chunks.push(encoder.flush().slice());
 	return new Blob(chunks, { type: "audio/mpeg" });
 }
