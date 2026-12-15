@@ -6,7 +6,8 @@ import * as $_404 from "./routes/_404.tsx";
 import * as $_app from "./routes/_app.tsx";
 import * as $index from "./routes/index.tsx";
 import * as $rtttl_specification from "./routes/rtttl_specification.tsx";
-import * as $ThemeButton from "./islands/ThemeButton.tsx";
+import * as $Composer from "./islands/Composer.tsx";
+import * as $Shortcuts from "./islands/Shortcuts.tsx";
 import type { Manifest } from "$fresh/server.ts";
 
 const manifest = {
@@ -17,7 +18,8 @@ const manifest = {
 		"./routes/rtttl_specification.tsx": $rtttl_specification,
 	},
 	islands: {
-		"./islands/ThemeButton.tsx": $ThemeButton,
+		"./islands/Composer.tsx": $Composer,
+		"./islands/Shortcuts.tsx": $Shortcuts,
 	},
 	baseUrl: import.meta.url,
 } satisfies Manifest;

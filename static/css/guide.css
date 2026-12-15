@@ -1,0 +1,102 @@
+.guide {
+	display: grid;
+	grid-template-columns: 200px minmax(0, 740px);
+	justify-content: center;
+	gap: 7vw;
+	margin-block: 48px;
+	color: var(--secondary);
+	font-size: 16px;
+	line-height: 1.75;
+}
+
+.guide aside {
+	position: sticky;
+	top: 32px;
+	align-self: start;
+	font-size: 14px;
+}
+
+.guide nav a {
+	display: block;
+	margin-block: 12px;
+	color: var(--secondary);
+}
+
+.guide nav {
+	margin-top: 28px;
+	padding-left: 18px;
+	border-left: 1px solid var(--line);
+}
+
+.guide :is(h1, h2, h3, strong, summary) {
+	color: var(--text);
+}
+
+.guide :is(h2, h3) {
+	margin-top: 1.5em;
+}
+
+.guide [id] {
+	scroll-margin-top: 30px;
+}
+
+.guide :is(p, ul, pre) {
+	margin-block: 1em;
+}
+
+.guide :is(code, pre), .guide nav a:hover {
+	color: var(--accent);
+}
+
+.guide article a:hover {
+	text-decoration: underline;
+}
+
+.guide details, .guide pre {
+	border-radius: var(--radius);
+	border: 1px solid var(--line);
+	background: var(--panel);
+	padding: 0 20px;
+	margin-top: 10px;
+}
+
+.guide summary {
+	padding-block: 14px;
+	font-weight: 600;
+}
+
+.guide small {
+	margin-left: 8px;
+	color: var(--muted);
+	font-weight: 400;
+}
+
+.guide pre {
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+	max-height: 50vh;
+	overflow-y: auto;
+	padding-block: 16px;
+	font-size: 14px;
+}
+
+.guide details pre {
+	background: var(--well);
+	color: var(--secondary);
+}
+
+@media (max-width: 800px) {
+	.guide {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 24px;
+		margin-block: 24px;
+	}
+
+	.guide aside {
+		position: static;
+	}
+
+	.guide nav {
+		display: none;
+	}
+}

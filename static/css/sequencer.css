@@ -1,0 +1,527 @@
+.workspace {
+	--step-height: clamp(25px, 3vh, 34px);
+	--row: #182437;
+	--sharp: #111c2d;
+	--rule: #223147;
+	--measure: #384961;
+	--key: #2b3a51;
+	--black: #0b1320;
+	--note: #5aa5ff;
+	--note-ink: #071d3a;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) clamp(286px, 23.5vw, 316px);
+	gap: var(--block-gap);
+	font-size: 13px;
+}
+
+.roll-controls,
+.defaults,
+.octave,
+.duration,
+.edit-actions,
+.grid-toolbar,
+.pagination,
+.inspector header,
+.step-nav,
+.pitch-info,
+.note-options,
+.note-options label,
+.property > div:first-child {
+	display: flex;
+	align-items: center;
+}
+
+.roll-controls, .inspector header {
+	min-height: 62px;
+	border-bottom: 1px solid var(--line);
+	padding: 10px calc(var(--space) - 6px) 10px var(--space);
+	justify-content: space-between;
+	gap: 10px;
+}
+
+.defaults {
+	color: var(--secondary);
+	font-weight: 500;
+	gap: 24px;
+}
+
+.octave, .duration {
+	gap: 10px;
+}
+
+.octave output {
+	text-align: center;
+	width: 23px;
+	font-size: 14px;
+}
+
+.segments {
+	display: flex;
+	padding: 3px;
+	gap: 2px;
+	border-radius: 7px;
+	background: var(--well);
+	border: 1px solid var(--line);
+	font-size: 12px;
+	font-weight: 540;
+}
+
+.segments button {
+	flex: 1 0 0;
+	min-width: 0;
+	height: 27px;
+	color: var(--secondary);
+	border-radius: 4px;
+}
+
+.segments button:hover {
+	color: var(--text);
+	background: var(--raised);
+}
+
+.segments button[aria-pressed="true"] {
+	color: #fff;
+	background: var(--primary);
+}
+
+.duration .segments {
+	width: clamp(218px, 20vw, 284px);
+}
+
+.edit-actions .divider {
+	height: 16px;
+	margin: 0 6px;
+	background: var(--control-line);
+}
+
+/* Piano roll */
+.matrix {
+	display: flex;
+	background: var(--well);
+	user-select: none;
+}
+
+.lane {
+	display: grid;
+	grid-template-rows: 34px repeat(12, var(--step-height));
+	grid-template-columns: minmax(0, 1fr);
+	min-width: 0;
+	flex: 1;
+}
+
+.lane button:focus-visible {
+	outline-offset: -2px;
+	z-index: 2;
+}
+
+.keys {
+	flex: 0 0 58px;
+}
+
+.keys svg {
+	place-self: center;
+	color: var(--muted);
+}
+
+.keys button {
+	position: relative;
+	isolation: isolate;
+	text-align: right;
+	padding-right: 9px;
+	font-size: 11px;
+	font-weight: 570;
+}
+
+.keys button:not(.sharp)::before {
+	content: "";
+	position: absolute;
+	inset: -50% 0;
+	z-index: -1;
+	background: var(--key);
+	border-top: 1px solid var(--well);
+}
+
+.keys button:is(:first-of-type, :nth-of-type(8))::before {
+	top: 0;
+}
+
+.keys button:is(:last-of-type, :nth-of-type(7))::before {
+	bottom: 0;
+}
+
+.keys .sharp {
+	width: 69%;
+	border-radius: 0 3px 3px 0;
+	background: var(--black);
+	color: #b9cce6;
+	z-index: 1;
+}
+
+.keys button:hover::before, .keys .sharp:hover {
+	background: var(--measure);
+}
+
+.keys button:active::before, .keys .sharp:active {
+	background: var(--primary);
+}
+
+.notes {
+	position: relative;
+	border-left: 1px solid var(--rule);
+}
+
+.notes:nth-child(4n+2) {
+	border-color: var(--measure);
+}
+
+.step-number {
+	position: relative;
+	color: var(--muted);
+	font-size: 11px;
+	font-weight: 520;
+}
+
+.notes:nth-child(4n+2) .step-number {
+	color: var(--text);
+}
+
+.step-number.custom::after {
+	content: "";
+	position: absolute;
+	inset: auto 42% 3px;
+	height: 2px;
+	background: var(--accent);
+}
+
+.notes .step-number:hover, .notes.selected .step-number {
+	color: var(--accent);
+	background: var(--tint);
+}
+
+.pad {
+	position: relative;
+	background: var(--row);
+	border-top: 1px solid color-mix(in srgb, var(--rule) 62%, transparent);
+	touch-action: manipulation;
+}
+
+.pad.sharp {
+	background-color: var(--sharp);
+}
+
+.selected .pad {
+	background: color-mix(in srgb, var(--primary) 11%, var(--row));
+}
+
+.selected .sharp {
+	background: color-mix(in srgb, var(--primary) 11%, var(--sharp));
+}
+
+.pad span {
+	position: absolute;
+	inset: 2px;
+	display: grid;
+	place-content: center;
+	border-radius: 3px;
+	color: var(--note-ink);
+	background: var(--note);
+	font-size: 11px;
+	font-weight: 640;
+}
+
+.selected .pad span {
+	outline: 1px solid var(--text);
+	outline-offset: 1px;
+}
+
+@media (hover: hover) {
+	.pad:hover {
+		background: var(--tint);
+	}
+
+	.pad:hover span {
+		filter: brightness(1.15);
+	}
+}
+
+.playing::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: color-mix(in srgb, var(--accent) 15%, transparent);
+	border-left: 2px solid var(--accent);
+	pointer-events: none;
+}
+
+.playing .pad span {
+	background: var(--text);
+	color: var(--page);
+}
+
+.grid-toolbar {
+	min-height: 46px;
+	justify-content: flex-end;
+	border-top: 1px solid var(--line);
+	padding-inline: var(--space) calc(var(--space) - 6px);
+}
+
+.pagination, .step-nav {
+	gap: 5px;
+	font-size: 12px;
+	font-weight: 500;
+	white-space: nowrap;
+	color: var(--secondary);
+}
+
+.pagination strong {
+	color: var(--text);
+}
+
+.pagination .icon-button, .step-nav .icon-button {
+	width: 27px;
+	min-height: 30px;
+}
+
+/* Inline note inspector */
+.inspector {
+	display: flex;
+	flex-direction: column;
+}
+
+.inspector-body {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	padding: 16px var(--space);
+	gap: 14px;
+}
+
+.pitch-info {
+	gap: 10px;
+	margin-bottom: 12px;
+}
+
+.pitch-info strong {
+	font-size: 23px;
+	font-weight: 630;
+	letter-spacing: -0.035em;
+	color: var(--accent);
+}
+
+.pitch-info span {
+	font-size: 12px;
+	color: var(--muted);
+}
+
+.pitch-info .icon-button, .note-options .icon-button {
+	margin-left: auto;
+}
+
+.piano {
+	display: flex;
+	height: clamp(60px, 8vh, 84px);
+	gap: 0;
+	user-select: none;
+}
+
+.white {
+	background: #dce6f5;
+	color: #344866;
+	flex: 1;
+	border: 1px solid var(--panel);
+	border-radius: 4px;
+	display: grid;
+	align-content: end;
+	padding-bottom: 5px;
+	font-size: 11px;
+	font-weight: 600;
+}
+
+.black {
+	background: #0d1624;
+	flex: 0 0 10%;
+	margin-inline: -5%;
+	height: 58%;
+	border-radius: 0 0 3px 3px;
+	z-index: 1;
+}
+
+.piano button:hover {
+	background: #accfff;
+}
+
+.piano button[aria-pressed="true"] {
+	background: var(--primary);
+	color: white;
+}
+
+.property > div:first-child {
+	justify-content: space-between;
+	margin-bottom: 8px;
+	font-weight: 550;
+}
+
+.property > div:first-child button {
+	font-size: 12px;
+	color: var(--accent);
+	font-weight: 450;
+}
+
+.property > div:first-child button:disabled {
+	color: var(--muted);
+	opacity: 1;
+	cursor: default;
+}
+
+.note-options {
+	border-top: 1px solid var(--line);
+	padding-top: 12px;
+	gap: 18px;
+}
+
+.note-options label {
+	gap: 7px;
+	cursor: pointer;
+}
+
+.note-options input {
+	appearance: none;
+	background: var(--control-line);
+	margin: 0;
+	padding: 3px;
+	width: 30px;
+	height: 18px;
+	border-radius: 10px;
+}
+
+.note-options input::before {
+	content: "";
+	display: block;
+	width: 12px;
+	height: 12px;
+	background: white;
+	border-radius: 50%;
+}
+
+.note-options input:checked {
+	background: var(--primary);
+}
+
+.note-options input:checked::before {
+	transform: translateX(12px);
+}
+
+@media (max-width: 1150px) {
+	.defaults {
+		gap: 14px;
+	}
+
+	.edit-actions .icon-button {
+		width: 30px;
+	}
+
+	.keys {
+		flex-basis: 46px;
+	}
+
+	.keys button {
+		padding-right: 6px;
+	}
+
+	.steps-label {
+		display: none;
+	}
+}
+
+@media (max-width: 990px) {
+	.workspace {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.inspector header {
+		min-height: 44px;
+	}
+
+	.inspector-body {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		column-gap: 24px;
+	}
+
+	.pitch-control {
+		grid-row: span 2;
+	}
+
+	.note-options {
+		grid-column: 1 / -1;
+	}
+}
+
+@media (max-width: 720px) {
+	.workspace {
+		--step-height: 30px;
+	}
+
+	.roll-controls {
+		display: grid;
+		grid-template-columns: 1fr auto;
+	}
+
+	.defaults {
+		display: contents;
+	}
+
+	.duration {
+		grid-row: 2;
+		grid-column: 1 / -1;
+		margin-right: 6px;
+	}
+
+	.duration .segments {
+		width: auto;
+		flex: 1;
+	}
+
+	.grid-toolbar {
+		min-height: 52px;
+	}
+}
+
+@media (max-width: 600px) {
+	.inspector-body {
+		grid-template-columns: 1fr;
+	}
+
+	.pad span {
+		font-size: 10px;
+		letter-spacing: -0.04em;
+	}
+}
+
+@media (max-width: 390px) {
+	.workspace {
+		font-size: 12px;
+	}
+
+	.edit-actions .divider {
+		display: none;
+	}
+
+	.segments {
+		font-size: 11px;
+	}
+
+	.pad span {
+		inset: 2px 1px;
+	}
+
+	.keys {
+		flex-basis: 36px;
+	}
+
+	.keys button {
+		padding-right: 4px;
+		font-size: 10px;
+	}
+}
