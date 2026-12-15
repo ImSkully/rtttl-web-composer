@@ -37,4 +37,6 @@ Fresh compiles the TypeScript islands into minified JavaScript in `_fresh/`. The
 
 ## Deno Deploy
 
-Use `deno task build` as the build command and [main.ts](./main.ts) as the entry point. The [deployment workflow](./.github/workflows/deno-deploy.yml) runs on pushes and pull requests targeting `master`. It reads the project name from the `DENO_DEPLOY_PROJECT` repository secret.
+Deno Deploy's native GitHub integration builds each push automatically. Pushes to `master` deploy to [production](https://rtttl.skully.tech). Other branches get their own preview URLs, including the [dev preview](https://rtttl-web-composer--dev.skully.deno.net).
+
+Use `deno task build` as the build command and [main.ts](./main.ts) as the entry point.
