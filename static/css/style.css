@@ -1,56 +1,338 @@
-/*	  ____  ______ ______ ______ __		  ______
- *	 / __ \/_  __//_  __//_  __// /		 / ____/____   ____ ___   ____   ____   _____ ___   _____
- *	/ /_/ / / /    / /    / /  / /		/ /    / __ \ / __ `__ \ / __ \ / __ \ / ___// _ \ / ___/
- *  / _, _/ / /    / /    / /  / /___   / /___ / /_/ // / / / / // /_/ // /_/ /(__  )/  __// /
- * /_/ |_| /_/    /_/    /_/  /_____/   \____/ \____//_/ /_/ /_// .___/ \____//____/ \___//_/
- *			https://github.com/ImSkully/rtttl-web-composer	  /_*/
+@font-face {
+	font-family: Inter;
+	font-style: normal;
+	font-weight: 100 900;
+	font-display: swap;
+	src: url("/fonts/inter-latin-wght-normal.woff2") format("woff2");
+}
 
 :root {
-	--composer-table-height: 1.1rem;
+	font-family: Inter, system-ui, sans-serif;
+	letter-spacing: -0.012em;
+	font-size: 14px;
+	line-height: 1.5;
+	-webkit-font-smoothing: antialiased;
+	color-scheme: dark;
+	--mono: "SFMono-Regular", "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+	--page: #0c121d;
+	--panel: #141e2d;
+	--raised: #1e2c41;
+	--well: #0d1624;
+	--line: #26354a;
+	--control-line: #32445e;
+	--text: #f1f6ff;
+	--secondary: #bdcce0;
+	--muted: #93a7c2;
+	--accent: #67adff;
+	--primary: #256de0;
+	--tint: #1b385e;
+	--error: #ff9e9e;
+	--gutter: clamp(16px, 3.5vw, 64px);
+	--radius: 6px;
 }
 
-.font-terminal {
-	font-family: "Consolas", "Courier New", Courier, monospace;
+*, *::before, *::after {
+	box-sizing: border-box;
 }
 
-.header-table {
-	text-align: right;
-	border-bottom: white;
+body {
+	margin: 0;
+	background: var(--page);
+	color: var(--text);
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+}
+
+.wrap {
+	width: min(1320px, 100% - 2 * var(--gutter));
+	margin-inline: auto;
+}
+
+main {
+	flex: 1;
+}
+
+h1, h2, h3, p, dl, dd, pre {
+	margin: 0;
+}
+
+h1, h2, h3 {
+	line-height: 1.25;
+	letter-spacing: -0.025em;
+}
+
+code, kbd, pre {
+	font-family: var(--mono);
+}
+
+:is(.rtttl-string, .example) span:first-child {
+	color: var(--text);
+}
+
+:is(.rtttl-string, .example) span:nth-child(2) {
+	color: var(--secondary);
+}
+
+:is(.rtttl-string, .example) span:last-child {
+	color: var(--accent);
+}
+
+svg {
+	flex-shrink: 0;
+}
+
+a {
+	color: var(--accent);
+	text-decoration: none;
+}
+
+:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 3px;
+}
+
+button, input, textarea, select {
+	color: inherit;
+	font: inherit;
+	letter-spacing: inherit;
+	accent-color: var(--primary);
+}
+
+button, select, input[type="range"], input[type="checkbox"], summary {
+	cursor: pointer;
+}
+
+button {
+	background: none;
+	padding: 0;
+	border: none;
+}
+
+button:disabled {
+	cursor: not-allowed;
+	opacity: 0.38;
+}
+
+.button, .icon-button, .nav-link {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	gap: 8px;
+	color: var(--secondary);
+	border-radius: var(--radius);
+	min-height: 36px;
+	white-space: nowrap;
+	font-size: 13px;
+	font-weight: 550;
+	transition: background 120ms, color 120ms, border-color 120ms;
+}
+
+.button {
+	padding: 0 14px;
+	background: var(--panel);
+	color: var(--text);
+	border: 1px solid var(--control-line);
+}
+
+.icon-button {
+	width: 38px;
+}
+
+.button.ghost {
+	background: transparent;
+	border-color: transparent;
+	color: var(--secondary);
+}
+
+.button.primary {
+	background: var(--primary);
+	border-color: transparent;
+	color: white;
+	font-weight: 600;
+}
+
+.button.accent, .icon-button[aria-pressed="true"] {
+	background: var(--tint);
+	border-color: transparent;
+	color: var(--accent);
+}
+
+.button:where(:not(:disabled)):hover, .icon-button:not(:disabled):hover, .nav-link:hover {
+	background: color-mix(in srgb, var(--text) 9%, var(--panel));
+	color: var(--text);
+}
+
+.button.primary:hover:not(:disabled), .button.accent:hover:not(:disabled) {
+	background: #1c5cbe;
+	color: white;
+}
+
+.divider {
+	display: block;
+	width: 1px;
+	height: 22px;
+	background: var(--line);
+	flex-shrink: 0;
+}
+
+.site-header {
+	background: color-mix(in srgb, var(--panel) 42%, var(--page));
+	border-bottom: 1px solid var(--line);
+}
+
+.site-header nav, .brand, .site-footer, .site-footer > a {
+	display: flex;
+	align-items: center;
+}
+
+.site-header nav {
+	min-height: 60px;
+	gap: 6px;
+}
+
+.brand {
+	margin-right: auto;
+	gap: 10px;
+	font-size: 18px;
+	line-height: 1.1;
+	font-weight: 480;
+	letter-spacing: -0.035em;
+	color: var(--text);
+}
+
+.brand strong {
+	font-weight: 750;
+}
+
+.brand svg, .nav-link[aria-current], .site-footer a:hover {
+	color: var(--accent);
+}
+
+.nav-link {
+	padding: 0 12px;
+}
+
+.site-footer {
+	flex-wrap: wrap;
+	gap: 12px;
+	padding-block: 25px;
+	color: var(--muted);
+	font-size: 13px;
+}
+
+.site-footer [role="img"] svg {
+	vertical-align: -3px;
+}
+
+.site-footer em {
+	display: inline-block;
+}
+
+.site-footer > a {
+	margin-left: auto;
+	color: var(--secondary);
+	gap: 6px;
+}
+
+dialog {
+	width: min(460px, 100% - 32px);
+	padding: 0;
+	background: var(--panel);
+	color: var(--text);
+	border: 1px solid var(--control-line);
+	border-radius: 6px;
+}
+
+dialog::backdrop {
+	background: #071020a8;
+}
+
+.dialog-content {
+	padding: 24px;
+}
+
+.dialog-content header, .dialog-actions, .shortcuts div {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+}
+
+.dialog-content header {
+	margin: -6px -6px 18px 0;
+}
+
+.dialog-content p {
+	color: var(--secondary);
+	overflow-wrap: anywhere;
+}
+
+.dialog-content [role="alert"] {
+	margin-top: 10px;
+	color: var(--error);
+}
+
+.dialog-actions {
+	margin-top: 22px;
+	justify-content: flex-end;
+}
+
+.shortcuts {
+	margin-bottom: 18px;
+}
+
+.shortcuts div {
+	padding: 9px 0;
+	border-bottom: 1px solid var(--line);
+}
+
+kbd {
+	display: inline-block;
 	font-size: 12px;
+	padding: 3px 6px;
+	margin-left: 4px;
+	background: var(--raised);
+	border: 1px solid var(--control-line);
+	border-radius: 3px;
 }
 
-.composer-table {
-	background-color: var(--tblr-gray-300);
+.not-found {
+	text-align: center;
+	margin: 40px auto;
 }
 
-.composer-table td, .composer-table th {
-	border-top-color: white;
-	border-bottom: 1px solid #dfdfdf;
-	color: #000;
+.not-found img {
+	width: min(340px, 100%);
 }
 
-.composer-table th {
-	font-weight: bold;
-	text-align: left;
-	font-size: 12px;
-	background: #e3f2d4;
-	border-right: 1px solid #dfdfdf;
+.not-found p {
+	margin: 12px 0 24px;
+	color: var(--secondary);
 }
 
-.composer-table td {
-	/* font-size: 12px; */
-	padding: 8px;
-	/* vertical-align: top; */
-	border-right: 1px solid #dfdfdf;
+@media (max-width: 760px) {
+	.site-header nav {
+		min-height: 58px;
+		gap: 2px;
+	}
 
-	/* TODO: This height below is what is currently making composer table inline with header table, find better way to handle alignment */
-	height: 2.61rem;
-}
+	.brand {
+		font-size: 17px;
+		gap: 8px;
+	}
 
-.composer-table .tone-enabled {
-	background: #d4e157;
-}
+	.brand svg {
+		width: 28px;
+	}
 
-.composer-table .playback-highlighter {
-	border-left: 2px solid green;
+	.nav-link {
+		padding: 0;
+		width: 36px;
+	}
+
+	.nav-link span {
+		display: none;
+	}
 }

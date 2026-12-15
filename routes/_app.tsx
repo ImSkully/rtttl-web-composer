@@ -13,45 +13,28 @@ export default function App(props: PageProps) {
 				<meta name="author" content="Skully" />
 				<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 
-				<meta property="og:image" content={asset("images/logos/icon.png")} />
+				<meta property="og:image" content={asset("/images/logos/icon.png")} />
 				<meta property="og:image:type" content="image/png" />
 				<meta property="og:image:width" content="64" />
 				<meta property="og:image:height" content="64" />
 				<meta http-equiv="X-UA-Compatible" content="ie=edge" />
 
 				{/* Favicon */}
-				<link rel="icon" type="image/x-icon" href={asset("favicon.ico")} />
-				<link rel="shortcut icon" href={asset("images/logos/icon.png")} />
+				<link rel="icon" type="image/x-icon" href={asset("/favicon.ico")} />
+				<link rel="shortcut icon" href={asset("/images/logos/icon.png")} />
 
-				{/* CSS. */}
-				<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0-beta17/dist/css/tabler.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
-				<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
-				<link rel="stylesheet" href={asset("css/style.css")} />
+				<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+				<link rel="stylesheet" href={asset("/css/style.css")} />
 
 				<title>RTTTL Web Composer</title>
 			</head>
 
-			<body class="theme-dark">
-				<div class="page">
-					<Navbar {...props} />
-
-					{/* Page Content */}
-					<main>
-						<div class="page-wrapper">
-							<div class="page-body">
-								<props.Component />
-							</div>
-						</div>
-					</main>
-
-					<Footer />
-				</div>
-
-				{/* Scripts */}
-				<script src="https://code.jquery.com/jquery-3.7.1.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-				<script src="https://cdn.jsdelivr.net/npm/@tabler/core@1.0.0-beta17/dist/js/tabler.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-				<script src="https://cdnjs.cloudflare.com/ajax/libs/notyf/3.10.0/notyf.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-				<script src={asset("js/main.js")}></script>
+			<body>
+				<Navbar {...props} />
+				<main class="wrap">
+					<props.Component />
+				</main>
+				<Footer />
 			</body>
 		</html>
 	);
