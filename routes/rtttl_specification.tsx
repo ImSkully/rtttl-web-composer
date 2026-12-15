@@ -101,8 +101,8 @@ export default async function RTTTLSpecification() {
 					</p>
 					<pre>[duration]note[octave][.]</pre>
 					<p>
-						A number before the note overrides its duration. A number after it overrides the octave. A trailing dot makes the step 50% longer. Click a step number in
-						the composer to set these individually.
+						A number before the note overrides its duration. A number after it overrides the octave. A dot makes a note or rest 50% longer. The composer reads both{" "}
+						<code>8c5.</code> and <code>8c.5</code> and writes <code>8c5.</code>. Select a step number and switch on <strong>Dotted</strong> to hear the difference.
 					</p>
 					<ul>
 						<li>

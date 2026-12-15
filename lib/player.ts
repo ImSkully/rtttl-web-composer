@@ -44,6 +44,7 @@ export async function renderTones(tones: Tone[], sampleRate: number): Promise<Fl
 
 export class Player {
 	readonly playing = signal(false);
+	readonly previewing = signal(false);
 	readonly loop = signal(false);
 	readonly time = signal(0);
 	readonly step = signal<number | null>(null);
@@ -66,9 +67,9 @@ export class Player {
 		this.setVolume(this.volume.value ? 0 : this.previousVolume);
 	}
 
-	preview(hz: number) {
+	preview(hz: number, seconds = 0.18) {
 		this.stop();
-		this.schedule([{ start: 0, hz, seconds: 0.18 }], true);
+		this.schedule([{ start: 0, hz, seconds }], true);
 	}
 
 	toggle(tones: Tone[]) {
@@ -77,6 +78,7 @@ export class Player {
 	}
 
 	seek(tones: Tone[], seconds: number) {
+		if (this.previewing.value) this.pause();
 		if (seconds >= totalSeconds(tones)) {
 			this.stop();
 			return;
@@ -117,7 +119,10 @@ export class Player {
 			this.stop();
 			if (this.loop.value && !preview) this.schedule(tones);
 		};
-		if (preview) return;
+		if (preview) {
+			this.previewing.value = true;
+			return;
+		}
 		this.playing.value = true;
 		let index = first;
 		const follow = () => {
@@ -139,6 +144,7 @@ export class Player {
 			this.oscillator = undefined;
 		}
 		this.playing.value = false;
+		this.previewing.value = false;
 	}
 
 	stop() {

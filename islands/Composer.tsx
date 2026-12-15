@@ -5,7 +5,7 @@ import { Transport } from "../components/Transport.tsx";
 import { TuneHeader } from "../components/TuneHeader.tsx";
 import { EXAMPLES } from "../lib/examples.ts";
 import { Player } from "../lib/player.ts";
-import { DURATIONS, frequency, OCTAVES, parseRtttl, type Ringtone, score, serialize, setStep, type Step, TEMPOS } from "../lib/rtttl.ts";
+import { DURATIONS, frequency, OCTAVES, parseRtttl, type Pitch, type Ringtone, score, serialize, setStep, type Step, stepSeconds, TEMPOS } from "../lib/rtttl.ts";
 
 export default function Composer() {
 	const [history, setHistory] = useState(() => [parseRtttl(EXAMPLES[0])]);
@@ -41,9 +41,13 @@ export default function Composer() {
 		setCurrent(index);
 	}
 
+	function preview(pitch: Pitch, step?: Step) {
+		player.preview(frequency(pitch, step?.octave ?? tune.octave), step && stepSeconds(tune, step));
+	}
+
 	function changeStep(index: number, step: Step) {
 		commit(setStep(tune, index, step), index);
-		if (step.pitch && step.pitch !== "p") player.preview(frequency(step.pitch, step.octave ?? tune.octave));
+		if (step.pitch && step.pitch !== "p") preview(step.pitch, step);
 	}
 
 	useLayoutEffect(() => {
@@ -100,7 +104,7 @@ export default function Composer() {
 					playhead={player.step.value}
 					position={position}
 					onNavigate={navigate}
-					onPreview={(pitch, octave) => player.preview(frequency(pitch, octave))}
+					onPreview={preview}
 					onDefaults={(settings) => commit({ ...tune, ...settings })}
 					onChange={changeStep}
 					onClear={() => commit({ ...tune, steps: [] }, 0)}

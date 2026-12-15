@@ -31,7 +31,7 @@ interface InspectorProps {
 	capacity: number;
 	onChange: (index: number, step: Step) => void;
 	onNavigate: (index: number) => void;
-	onPreview: (pitch: Pitch, octave: Ringtone["octave"]) => void;
+	onPreview: (pitch: Pitch, step: Step) => void;
 }
 
 const keyboard = [...PITCHES].reverse();
@@ -72,7 +72,7 @@ export function NoteInspector({ tune, index, capacity, onChange, onNavigate, onP
 							aria-label="Preview selected note"
 							title="Preview selected note"
 							disabled={!pitch}
-							onClick={() => pitch && onPreview(pitch, octave)}
+							onClick={() => pitch && onPreview(pitch, step)}
 						>
 							<Icon name="volume" />
 						</button>

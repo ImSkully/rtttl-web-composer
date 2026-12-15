@@ -142,7 +142,14 @@ export function Transport({ player, tones, bpm, onTempo }: TransportProps) {
 				>
 					<Icon name={playing ? "pause" : "play"} size={20} />
 				</button>
-				<button type="button" class="icon-button" aria-label="Stop" title="Stop" disabled={player.step.value === null} onClick={() => player.stop()}>
+				<button
+					type="button"
+					class="icon-button"
+					aria-label="Stop"
+					title="Stop"
+					disabled={player.step.value === null && !player.previewing.value}
+					onClick={() => player.stop()}
+				>
 					<Icon name="stop" size={19} />
 				</button>
 				<button

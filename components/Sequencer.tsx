@@ -9,7 +9,7 @@ interface SequencerProps {
 	playhead: number | null;
 	position: number;
 	onNavigate: (position: number) => void;
-	onPreview: (pitch: Pitch, octave: Ringtone["octave"]) => void;
+	onPreview: (pitch: Pitch, step?: Step) => void;
 	onDefaults: (settings: Partial<Ringtone>) => void;
 	onChange: (index: number, step: Step) => void;
 	onClear: () => void;
@@ -99,7 +99,7 @@ export function Sequencer({ tune, playhead, position, onNavigate, onPreview, onD
 								type="button"
 								key={pitch}
 								class={pitch.includes("#") ? "sharp" : ""}
-								onClick={() => onPreview(pitch, tune.octave)}
+								onClick={() => onPreview(pitch)}
 								title={`Preview ${pitch.toUpperCase()}${tune.octave}`}
 								aria-label={`Preview ${pitch.toUpperCase()}${tune.octave}`}
 							>
